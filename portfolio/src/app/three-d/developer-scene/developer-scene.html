@@ -1,0 +1,36 @@
+<canvas #canvas class="canvas" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div class="hotspots" role="group" aria-label="Workspace objects. Each one opens a section.">
+  @for (object of objects; track object.id) {
+    <button
+      #hotspot
+      type="button"
+      class="hotspot is-offscreen"
+      data-cursor="Open"
+      [attr.data-id]="object.id"
+      [class.is-active]="hovered() === object.id"
+      [attr.tabindex]="phase() === 'ready' ? 0 : -1"
+      [attr.aria-label]="object.label + '. ' + object.hint"
+      (click)="activate(object)"
+      (focus)="preview(object.id)"
+      (blur)="preview(null)"
+      (pointerenter)="preview(object.id)"
+      (pointerleave)="preview(null)"
+    >
+      <span class="hotspot__dot" aria-hidden="true"></span>
+      <span class="hotspot__tip" aria-hidden="true">
+        <span class="hotspot__label">{{ object.label }}</span>
+        <span class="hotspot__hint">{{ object.hint }}</span>
+      </span>
+    </button>
+  }
+</div>
+
+@if (showHint()) {
+  <p class="hint" aria-hidden="true">{{ hintText() }}</p>
+}
+
+@if (placeholderAvatar() && phase() === 'ready') {
+  <p class="note">Avatar preview · personalised 3D model coming soon</p>
+}

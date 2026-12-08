@@ -1,0 +1,41 @@
+// Breakpoints (mobile-first): sm 480 · md 768 · lg 1024 · xl 1280
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+@mixin up($bp) {
+  @media (min-width: map-get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: (map-get($breakpoints, $bp) - 0.02px)) {
+    @content;
+  }
+}
+
+// Frosted glass, used only for the navbar, the information panel and tooltips.
+@mixin glass($radius: var(--radius-lg)) {
+  background: var(--glass-highlight), var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--line);
+  border-radius: $radius;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 3px;
+}
+
+@mixin eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

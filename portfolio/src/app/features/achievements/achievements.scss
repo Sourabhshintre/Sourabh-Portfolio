@@ -1,0 +1,180 @@
+@use 'mixins' as *;
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+
+  @include up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &.is-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Featured: hackathon win ─────────────────────────────────
+.feature {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border-color: rgba(200, 160, 76, 0.35);
+  background:
+    linear-gradient(145deg, rgba(200, 160, 76, 0.12), transparent 45%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 30%),
+    var(--charcoal-700);
+
+  @include up(md) {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--space-7);
+  }
+
+  @include up(lg) {
+    grid-column: 1 / -1;
+  }
+
+  .is-panel & {
+    grid-template-columns: 1fr;
+  }
+
+  &:hover {
+    border-color: rgba(200, 160, 76, 0.6);
+  }
+}
+
+.feature__glow {
+  position: absolute;
+  top: -40%;
+  left: -10%;
+  width: 60%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(200, 160, 76, 0.18), transparent);
+  pointer-events: none;
+}
+
+.feature__icon {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1d58e, #a07b34);
+  color: #2a1c08;
+  box-shadow: 0 10px 30px -8px rgba(200, 160, 76, 0.6);
+}
+
+.feature__rank {
+  display: inline-flex;
+  align-items: flex-start;
+  padding-right: 0.08em; // room for the gradient-clipped superscript
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f6e2a6, #b88d3e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  sup {
+    display: inline-block;
+    margin: 0.12em 0 0 0.06em;
+    font-size: 0.32em;
+    line-height: 1;
+    letter-spacing: 0;
+    vertical-align: baseline;
+  }
+}
+
+.feature__text {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: 40rem;
+
+  .eyebrow {
+    color: #e2c27a;
+  }
+}
+
+.feature__title {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.feature__issuer {
+  color: var(--text-300);
+}
+
+.feature__desc {
+  color: var(--text-300);
+}
+
+// ── Awards + publication ────────────────────────────────────
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-6);
+}
+
+.item__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+
+  &--award {
+    background: rgba(200, 160, 76, 0.14);
+    border: 1px solid rgba(200, 160, 76, 0.3);
+    color: #e2c27a;
+  }
+
+  &--publication {
+    background: rgba(138, 108, 255, 0.14);
+    border: 1px solid rgba(138, 108, 255, 0.3);
+    color: var(--violet-500);
+  }
+}
+
+.item__text {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.item__issuer {
+  color: var(--text-300);
+  font-size: 0.9375rem;
+}
+
+.item__desc {
+  color: var(--text-400);
+  font-size: 0.9375rem;
+}
+
+.item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--cyan-400);
+  font-size: var(--fs-small);
+}
+
+.item__soon {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-400);
+}

@@ -1,0 +1,52 @@
+<app-section-frame sectionId="experience" [variant]="variant()">
+  <ol #timeline class="timeline" [class.is-panel]="isPanel()">
+    @for (job of jobs(); track job.id) {
+      <li class="entry" [class.is-current]="!job.end" appReveal>
+        <span class="entry__node" aria-hidden="true"></span>
+
+        <div class="entry__when">
+          <p class="entry__period">{{ job.periodLabel }}</p>
+          <p class="entry__type">{{ job.employmentType }}</p>
+          @if (!job.end) {
+            <p class="entry__now"><span aria-hidden="true"></span>Current role</p>
+          }
+        </div>
+
+        <article class="card entry__card">
+          <header class="entry__head">
+            <h3 class="t-h3">{{ job.role }}</h3>
+            <p class="entry__company">
+              <svg lucideBriefcaseBusiness size="15" aria-hidden="true"></svg>
+              {{ job.company }}
+              <span class="entry__sep" aria-hidden="true">·</span>
+              <svg lucideMapPin size="15" aria-hidden="true"></svg>
+              {{ job.location }}
+            </p>
+          </header>
+
+          <p class="entry__summary">{{ job.summary }}</p>
+
+          <ul class="entry__points">
+            @for (point of job.responsibilities; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+
+          <footer class="entry__foot">
+            <ul class="entry__tech" aria-label="Technologies">
+              @for (tech of job.technologies; track tech) {
+                <li class="chip">{{ tech }}</li>
+              }
+            </ul>
+            @for (item of job.recognition ?? []; track item) {
+              <p class="entry__award">
+                <svg lucideAward size="15" aria-hidden="true"></svg>
+                {{ item }}
+              </p>
+            }
+          </footer>
+        </article>
+      </li>
+    }
+  </ol>
+</app-section-frame>

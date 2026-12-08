@@ -1,0 +1,230 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  --card-w: 15rem;
+  --strap: 9rem;
+}
+
+:host(.is-compact) {
+  --card-w: 12.5rem;
+  --strap: 5rem;
+}
+
+.pass {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 0 auto;
+  width: calc(var(--card-w) + 4rem);
+  padding-top: 12px;
+  outline: none;
+  border-radius: var(--radius-md);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Wall pin
+.pass__pin {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9d3e3, #4b5568 60%, #1a2030);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+// Everything below the pin rotates as one rigid pendulum.
+.pass__swing {
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 0;
+  transform: rotate(var(--angle, 0rad));
+  will-change: transform;
+}
+
+.pass__strap {
+  width: 22px;
+  height: var(--strap);
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 18px, rgba(255, 255, 255, 0.08) 18px 20px),
+    linear-gradient(90deg, #1c3a8f, var(--electric-500) 45%, #2a5be0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pass__clip {
+  width: 34px;
+  height: 22px;
+  margin-top: -2px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #aeb7c6, #59637a);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.pass__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  width: var(--card-w);
+  margin-top: -6px;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: 18px;
+  border: 1px solid rgba(148, 170, 210, 0.22);
+  background:
+    linear-gradient(160deg, rgba(61, 123, 255, 0.16), transparent 40%),
+    linear-gradient(180deg, #121a2f, #0a1020);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(63, 216, 242, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: perspective(800px) rotateY(var(--twist, 0deg));
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+
+  &.is-grabbable {
+    cursor: grab;
+  }
+
+  .is-dragging & {
+    cursor: grabbing;
+  }
+}
+
+.pass__slot {
+  justify-self: center;
+  width: 44px;
+  height: 7px;
+  margin-top: -6px;
+  border-radius: 4px;
+  background: var(--ink-950);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+// Holographic sheen that slides with the swing angle
+.pass__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent calc(var(--sheen, 50%) - 22%),
+    rgba(63, 216, 242, 0.1) calc(var(--sheen, 50%) - 6%),
+    rgba(138, 108, 255, 0.12) var(--sheen, 50%),
+    transparent calc(var(--sheen, 50%) + 18%)
+  );
+  mix-blend-mode: screen;
+}
+
+.pass__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pass__logo {
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.pass__label {
+  @include eyebrow;
+  font-size: 0.625rem;
+  color: var(--cyan-400);
+}
+
+.pass__photo {
+  position: relative;
+  aspect-ratio: 1;
+  margin-block: var(--space-2);
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--navy-800);
+
+  img {
+    object-fit: cover;
+    object-position: 47% 22%;
+    transform: scale(1.35);
+    transform-origin: 47% 30%;
+    pointer-events: none;
+  }
+}
+
+.pass__name {
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.pass__role {
+  @include eyebrow;
+  font-size: 0.6875rem;
+  color: var(--text-300);
+}
+
+.pass__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line-strong);
+
+  dt {
+    @include eyebrow;
+    font-size: 0.5625rem;
+    color: var(--text-400);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    color: var(--text-100);
+  }
+}
+
+.pass__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.pass__chip {
+  width: 30px;
+  height: 22px;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 45%, rgba(0, 0, 0, 0.25) 45% 55%, transparent 55%),
+    linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.25) 45% 55%, transparent 55%),
+    linear-gradient(135deg, #e2c27a, #9c7a35);
+}
+
+.pass__bars {
+  width: 84px;
+  height: 22px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--text-300) 0 2px,
+    transparent 2px 4px,
+    var(--text-300) 4px 5px,
+    transparent 5px 8px
+  );
+}
+
+.pass__hint {
+  @include eyebrow;
+  margin-top: var(--space-5);
+  font-size: 0.625rem;
+  color: var(--text-400);
+}

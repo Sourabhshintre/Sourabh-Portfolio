@@ -1,0 +1,71 @@
+<header class="nav" [class.nav--scrolled]="scrolled()" [class.nav--open]="menuOpen()">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Sourabh Shintre, back to top">
+      SS<span class="accent-stop">.</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul>
+        @for (section of navSections; track section.id) {
+          <li>
+            <a
+              [href]="'#' + section.id"
+              [class.is-active]="spy.active() === section.id"
+              [attr.aria-current]="spy.active() === section.id ? 'location' : null"
+            >
+              {{ section.navLabel }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <a
+        class="icon-btn nav__resume"
+        [href]="resume.href"
+        [attr.download]="resume.fileName"
+        aria-label="Download résumé (PDF)"
+        data-cursor="PDF"
+      >
+        <svg lucideDownload></svg>
+      </a>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Let's talk</a>
+      <button
+        class="icon-btn nav__menu-btn"
+        type="button"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()"
+      >
+        @if (menuOpen()) {
+          <svg lucideX></svg>
+        } @else {
+          <svg lucideMenu></svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div id="mobile-menu" class="nav__sheet">
+      <nav aria-label="Mobile">
+        <ul>
+          @for (section of allSections; track section.id) {
+            <li>
+              <a [href]="'#' + section.id" (click)="closeMenu()">
+                <span class="eyebrow">{{ section.index }}</span>
+                {{ section.navLabel }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <a class="btn btn--ghost" [href]="resume.href" [attr.download]="resume.fileName" (click)="closeMenu()">
+        Download résumé
+        <span class="btn__chip"><svg lucideDownload></svg></span>
+      </a>
+    </div>
+  }
+</header>

@@ -1,0 +1,101 @@
+// ─────────────────────────────────────────────────────────────
+// Design tokens: the single source of truth for colour, type,
+// spacing, motion and layering. Components read these as CSS
+// custom properties, so a token change restyles the whole site.
+// (Switching the accent to red = change --electric-500 / --cyan-400.)
+// ─────────────────────────────────────────────────────────────
+
+:root {
+  color-scheme: dark;
+
+  // Neutrals
+  --ink-950: #04060b;
+  --navy-900: #0a1020;
+  --navy-800: #111a2e;
+  --charcoal-700: #1a2030;
+  --charcoal-600: #232a3d;
+  --line: rgba(148, 170, 210, 0.14);
+  --line-strong: rgba(148, 170, 210, 0.28);
+
+  // Text
+  --text-100: #e9eef7;
+  --text-300: #b4bfd1;
+  --text-400: #8c98ae;
+
+  // Accents (keep to ~5% of any screen)
+  --electric-500: #3d7bff;
+  --electric-400: #5b91ff;
+  --cyan-400: #3fd8f2;
+  --violet-500: #8a6cff;
+  --success: #34d399;
+  --danger: #f87171;
+
+  // Glass (navbar, panel, tooltip only)
+  --glass-bg: rgba(10, 16, 32, 0.55);
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
+
+  // Type
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --fs-display: clamp(3rem, 7.5vw, 6.5rem);
+  --fs-h2: clamp(2.25rem, 5vw, 4rem);
+  --fs-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  // Spacing (4px base)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-pad: clamp(5rem, 12vw, 10rem);
+
+  // Layout
+  --container: 75rem; // 1200px
+  --gutter: clamp(1rem, 3vw, 1.5rem);
+  --nav-height: 4.5rem;
+
+  // Shape
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  // Elevation
+  --shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+
+  // Motion
+  --dur-1: 180ms;
+  --dur-2: 400ms;
+  --dur-3: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  // Layers
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-hotspots: 5;
+  --z-nav: 50;
+  --z-panel: 60;
+  --z-cursor: 100;
+  --z-skip: 1000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+  }
+}

@@ -1,0 +1,222 @@
+@use 'mixins' as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  // Vertical swipes keep scrolling the page on touch devices.
+  touch-action: pan-y;
+  transition: opacity 1200ms var(--ease-out);
+
+  :host(.is-live) & {
+    opacity: 1;
+  }
+}
+
+// Keeps the hero copy readable over the scene and fades into the page below.
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+
+  :host(.is-panel-open) & {
+    opacity: 0.25;
+  }
+  background: linear-gradient(0deg, var(--ink-950) 0%, rgba(4, 6, 11, 0) 26%);
+
+  @include up(md) {
+    background:
+      linear-gradient(90deg, rgba(4, 6, 11, 0.9) 0%, rgba(4, 6, 11, 0.55) 28%, rgba(4, 6, 11, 0) 52%),
+      linear-gradient(0deg, var(--ink-950) 0%, rgba(4, 6, 11, 0) 20%);
+  }
+}
+
+// ── Hotspots ────────────────────────────────────────────────
+.hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+
+  :host(.is-ready) & {
+    opacity: 1;
+  }
+
+  :host(.is-panel-open) & {
+    opacity: 0;
+  }
+}
+
+.hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  will-change: transform;
+
+  &.is-offscreen {
+    visibility: hidden;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cyan-400);
+    outline-offset: 0;
+  }
+}
+
+.hotspot__dot {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--cyan-400);
+  box-shadow: 0 0 10px rgba(63, 216, 242, 0.8);
+  opacity: 0.55;
+  transition:
+    opacity var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+
+  // Expanding ring: pulses twice when the scene becomes ready, then rests.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(63, 216, 242, 0.6);
+    opacity: 0;
+    animation: ring 1.6s var(--ease-out) 2;
+
+    :host(.is-ready) & {
+      animation-delay: 0.2s;
+    }
+  }
+
+  .hotspot.is-active &,
+  .hotspot:focus-visible & {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  // No hover on touch screens, so the dots are always clearly visible.
+  :host(.is-touch) & {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    opacity: 0.9;
+  }
+}
+
+@keyframes ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.hotspot__tip {
+  @include glass(var(--radius-sm));
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  display: grid;
+  gap: 2px;
+  min-width: max-content;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+
+  .hotspot.is-active &,
+  .hotspot:focus-visible & {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.hotspot__label {
+  @include eyebrow;
+  color: var(--text-100);
+}
+
+.hotspot__hint {
+  font-size: 0.75rem;
+  color: var(--text-400);
+}
+
+// ── Hint + avatar note ─────────────────────────────────────
+.hint,
+.note {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hint {
+  @include glass(var(--radius-pill));
+  right: var(--gutter);
+  bottom: 5.5rem;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-300);
+  animation: fade-in 600ms var(--ease-out) both;
+
+  @include down(md) {
+    left: 50%;
+    right: auto;
+    bottom: var(--space-4);
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+}
+
+.note {
+  right: var(--gutter);
+  bottom: var(--space-5);
+  color: var(--text-400);
+
+  @include down(md) {
+    display: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot__dot::after {
+    animation: none;
+  }
+}

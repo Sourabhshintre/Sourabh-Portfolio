@@ -1,0 +1,6 @@
+// Global stylesheet: tokens → base reset → typography → shared building blocks.
+// Fonts (Geist / Geist Mono, self-hosted via Fontsource) are added in angular.json.
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/typography';
+@use 'styles/components';

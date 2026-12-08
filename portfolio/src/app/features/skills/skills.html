@@ -1,0 +1,75 @@
+<app-section-frame sectionId="skills" [variant]="variant()">
+  <div class="toolbar" appReveal>
+    <div class="filters" role="group" aria-label="Filter skills by evidence">
+      @for (option of filters; track option.id) {
+        <button
+          type="button"
+          class="filters__btn"
+          [class.is-active]="filter() === option.id"
+          [attr.aria-pressed]="filter() === option.id"
+          (click)="filter.set(option.id)"
+        >
+          {{ option.label }}
+          <span class="filters__count">{{ counts()[option.id] }}</span>
+        </button>
+      }
+    </div>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="evidence-dot evidence-dot--work"></span>Used at Verisk</li>
+      <li><span class="evidence-dot evidence-dot--project"></span>Used in a project</li>
+      <li><span class="evidence-dot evidence-dot--certified"></span>Certified</li>
+    </ul>
+  </div>
+
+  <ul class="bento" [class.is-panel]="isPanel()">
+    @for (category of categories(); track category.id; let i = $index) {
+      <li class="card skill-card" appTilt [class.is-wide]="wide.has(category.id)" [appReveal]="(i % 3) * 80">
+        <header class="skill-card__head">
+          <span class="skill-card__icon" aria-hidden="true">
+            @switch (category.icon) {
+              @case ('code') {
+                <svg lucideCodeXml size="20"></svg>
+              }
+              @case ('layout') {
+                <svg lucidePanelsTopLeft size="20"></svg>
+              }
+              @case ('server') {
+                <svg lucideServer size="20"></svg>
+              }
+              @case ('cloud') {
+                <svg lucideCloud size="20"></svg>
+              }
+              @case ('database') {
+                <svg lucideDatabase size="20"></svg>
+              }
+              @case ('brain') {
+                <svg lucideBrainCircuit size="20"></svg>
+              }
+              @default {
+                <svg lucideWrench size="20"></svg>
+              }
+            }
+          </span>
+          <h3 class="t-h3">{{ category.title }}</h3>
+          <span class="skill-card__count">{{ category.skills.length < 10 ? '0' : '' }}{{ category.skills.length }}</span>
+        </header>
+
+        <ul class="skill-card__list">
+          @for (skill of category.skills; track skill.name) {
+            <li class="skill" [class.is-dimmed]="!matches(skill)" [attr.title]="describe(skill)">
+              <span class="skill__name">{{ skill.name }}</span>
+              @if (skill.evidence.length) {
+                <span class="skill__dots" aria-hidden="true">
+                  @for (kind of kinds(skill); track kind) {
+                    <span [class]="'evidence-dot evidence-dot--' + kind"></span>
+                  }
+                </span>
+              }
+              <span class="sr-only">({{ describe(skill) }})</span>
+            </li>
+          }
+        </ul>
+      </li>
+    }
+  </ul>
+</app-section-frame>

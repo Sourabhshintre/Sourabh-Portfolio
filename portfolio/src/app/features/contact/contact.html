@@ -1,0 +1,163 @@
+<app-section-frame sectionId="contact" [variant]="variant()">
+  <div class="contact" [class.is-panel]="isPanel()">
+    <!-- Direct channels -->
+    <aside class="channels" appReveal>
+      <div class="channel channel--email">
+        <span class="channel__icon" aria-hidden="true"><svg lucideMail size="18"></svg></span>
+        <div class="channel__text">
+          <p class="channel__label">Email</p>
+          <a class="channel__value" [href]="'mailto:' + email">{{ email }}</a>
+        </div>
+        <button type="button" class="icon-btn channel__copy" (click)="copyEmail()" [attr.aria-label]="emailCopied() ? 'Email address copied' : 'Copy email address'">
+          @if (emailCopied()) {
+            <svg lucideCheck></svg>
+          } @else {
+            <svg lucideCopy></svg>
+          }
+        </button>
+      </div>
+
+      @for (link of links; track link.id) {
+        <a class="channel" [href]="link.href" target="_blank" rel="noopener">
+          <span class="channel__icon" aria-hidden="true"><app-brand-icon [name]="link.id === 'github' ? 'github' : 'linkedin'" /></span>
+          <span class="channel__text">
+            <span class="channel__label">{{ link.label }}</span>
+            <span class="channel__value">{{ link.handle }}</span>
+          </span>
+          <svg class="channel__arrow" lucideArrowUpRight size="16" aria-hidden="true"></svg>
+        </a>
+      }
+
+      <div class="channels__foot">
+        <p class="channels__location"><svg lucideMapPin size="14" aria-hidden="true"></svg>{{ location }}</p>
+        <a class="channels__resume" [href]="resume.href" [attr.download]="resume.fileName">
+          <svg lucideDownload size="14" aria-hidden="true"></svg> Download résumé (PDF)
+        </a>
+      </div>
+    </aside>
+
+    <!-- Form -->
+    <div class="card composer" [appReveal]="100">
+      @if (status() === 'sent') {
+        <div class="result result--ok" role="status">
+          <span class="result__icon" aria-hidden="true"><svg lucideCircleCheck size="22"></svg></span>
+          <h3 class="t-h3">Message sent. Thank you!</h3>
+          <p>I'll reply to {{ model().email }} as soon as I can.</p>
+          <button type="button" class="btn btn--ghost btn--sm btn--plain" (click)="startOver()">Send another message</button>
+        </div>
+      } @else if (status() === 'not-configured') {
+        <div class="result result--info" role="status">
+          <span class="result__icon" aria-hidden="true"><svg lucideInfo size="22"></svg></span>
+          <h3 class="t-h3">Your message is ready, but it hasn't been sent</h3>
+          <p>
+            This site isn't connected to a mail service yet, so nothing was sent. Open the message in your email app
+            instead: everything you wrote is already filled in.
+          </p>
+          <div class="result__actions">
+            <a class="btn btn--primary" [href]="mailto()">
+              Open in email app
+              <span class="btn__chip"><svg lucideSend></svg></span>
+            </a>
+            <button type="button" class="btn btn--ghost btn--plain" (click)="copyMessage()">
+              {{ messageCopied() ? 'Copied' : 'Copy message' }}
+            </button>
+            <button type="button" class="result__link" (click)="editAgain()">Edit message</button>
+          </div>
+        </div>
+      } @else {
+        <form class="form" novalidate (submit)="onSubmit($event)" [attr.aria-describedby]="ids() + '-form-note'">
+          <div class="form__row">
+            <div class="field" [class.has-error]="showError(contactForm.name)">
+              <label class="field__label" [for]="ids() + '-name'">Name</label>
+              <input
+                class="field__input"
+                type="text"
+                autocomplete="name"
+                [id]="ids() + '-name'"
+                [formField]="contactForm.name"
+                [attr.aria-invalid]="showError(contactForm.name)"
+                [attr.aria-describedby]="showError(contactForm.name) ? ids() + '-name-error' : null"
+              />
+              @if (showError(contactForm.name)) {
+                <p class="field__error" [id]="ids() + '-name-error'">{{ errorText(contactForm.name) }}</p>
+              }
+            </div>
+
+            <div class="field" [class.has-error]="showError(contactForm.email)">
+              <label class="field__label" [for]="ids() + '-email'">Email</label>
+              <input
+                class="field__input"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                [id]="ids() + '-email'"
+                [formField]="contactForm.email"
+                [attr.aria-invalid]="showError(contactForm.email)"
+                [attr.aria-describedby]="showError(contactForm.email) ? ids() + '-email-error' : null"
+              />
+              @if (showError(contactForm.email)) {
+                <p class="field__error" [id]="ids() + '-email-error'">{{ errorText(contactForm.email) }}</p>
+              }
+            </div>
+          </div>
+
+          <div class="field" [class.has-error]="showError(contactForm.subject)">
+            <label class="field__label" [for]="ids() + '-subject'">Subject <span class="field__optional">optional</span></label>
+            <input
+              class="field__input"
+              type="text"
+              [id]="ids() + '-subject'"
+              [formField]="contactForm.subject"
+              [attr.aria-invalid]="showError(contactForm.subject)"
+              [attr.aria-describedby]="showError(contactForm.subject) ? ids() + '-subject-error' : null"
+            />
+            @if (showError(contactForm.subject)) {
+              <p class="field__error" [id]="ids() + '-subject-error'">{{ errorText(contactForm.subject) }}</p>
+            }
+          </div>
+
+          <div class="field" [class.has-error]="showError(contactForm.message)">
+            <label class="field__label" [for]="ids() + '-message'">Message</label>
+            <textarea
+              class="field__input field__input--area"
+              rows="5"
+              [id]="ids() + '-message'"
+              [formField]="contactForm.message"
+              [attr.aria-invalid]="showError(contactForm.message)"
+              [attr.aria-describedby]="ids() + '-message-count' + (showError(contactForm.message) ? ' ' + ids() + '-message-error' : '')"
+            ></textarea>
+            <div class="field__meta">
+              @if (showError(contactForm.message)) {
+                <p class="field__error" [id]="ids() + '-message-error'">{{ errorText(contactForm.message) }}</p>
+              }
+              <p class="field__count" [id]="ids() + '-message-count'" [class.is-over]="messageLength() > maxMessage">
+                {{ messageLength() }} / {{ maxMessage }}
+              </p>
+            </div>
+          </div>
+
+          @if (status() === 'error') {
+            <p class="form__alert" role="alert">
+              Something went wrong sending your message. Please try again, or email me directly at
+              <a [href]="mailto()">{{ email }}</a>.
+            </p>
+          }
+
+          <div class="form__foot">
+            <p class="form__note" [id]="ids() + '-form-note'">All fields except the subject are required.</p>
+            <button type="submit" class="btn btn--primary" [disabled]="status() === 'sending'" [attr.aria-busy]="status() === 'sending'">
+              {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+              <span class="btn__chip">
+                @if (status() === 'sending') {
+                  <svg class="spin" lucideLoaderCircle></svg>
+                } @else {
+                  <svg lucideSend></svg>
+                }
+              </span>
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</app-section-frame>

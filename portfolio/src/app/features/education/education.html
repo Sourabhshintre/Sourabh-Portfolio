@@ -1,0 +1,56 @@
+<app-section-frame sectionId="education" [variant]="variant()">
+  <div class="layout" [class.is-panel]="isPanel()">
+    <section class="block" [attr.aria-labelledby]="(isPanel() ? 'panel-' : '') + 'edu-degrees'">
+      <h3 class="block__title eyebrow" [id]="(isPanel() ? 'panel-' : '') + 'edu-degrees'">
+        <svg lucideGraduationCap size="16" aria-hidden="true"></svg> Education
+      </h3>
+      <ol class="degrees">
+        @for (school of schools(); track school.id; let i = $index) {
+          <li class="card degree" appTilt [appReveal]="i * 90">
+            <div class="degree__text">
+              <p class="degree__qualification">{{ school.qualification }}</p>
+              <p class="degree__field">{{ school.field }}</p>
+              <p class="degree__school">{{ school.institution }}</p>
+              <p class="degree__meta">
+                <span><svg lucideMapPin size="13" aria-hidden="true"></svg>{{ school.location }}</span>
+                <span><svg lucideCalendarDays size="13" aria-hidden="true"></svg>{{ school.period }}</span>
+              </p>
+            </div>
+            <p class="degree__result">
+              <span class="degree__result-value">{{ school.result.replace('CGPA ', '') }}</span>
+              <span class="degree__result-label">{{ school.result.startsWith('CGPA') ? 'CGPA' : 'Score' }}</span>
+            </p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section class="block" [attr.aria-labelledby]="(isPanel() ? 'panel-' : '') + 'edu-certs'">
+      <h3 class="block__title eyebrow" [id]="(isPanel() ? 'panel-' : '') + 'edu-certs'">
+        <svg lucideBadgeCheck size="16" aria-hidden="true"></svg> Certifications
+      </h3>
+      <ul class="certs">
+        @for (cert of certifications(); track cert.id; let i = $index) {
+          <li class="card cert" [class.is-primary]="i === 0" appTilt [appReveal]="i * 80">
+            <span class="cert__seal" aria-hidden="true"><svg lucideBadgeCheck size="20"></svg></span>
+            <div class="cert__text">
+              <p class="cert__title">{{ cert.title }}</p>
+              <p class="cert__issuer">{{ cert.issuer }}</p>
+              <p class="cert__meta">
+                @if (cert.code) {
+                  <span class="chip">{{ cert.code }}</span>
+                }
+                <span>{{ cert.date }}</span>
+              </p>
+              @if (known(cert.verifyUrl); as url) {
+                <a class="cert__verify" [href]="url" target="_blank" rel="noopener">
+                  Verify <svg lucideArrowUpRight size="13" aria-hidden="true"></svg>
+                </a>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</app-section-frame>

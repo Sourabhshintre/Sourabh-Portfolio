@@ -1,0 +1,9 @@
+# App-specific ignores live in portfolio/.gitignore.
+
+# Local Claude Code / preview tooling (machine-specific paths)
+/.claude/
+
+# Editors and OS files
+.idea/
+.DS_Store
+Thumbs.db

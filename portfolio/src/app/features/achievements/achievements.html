@@ -1,0 +1,62 @@
+<app-section-frame sectionId="achievements" [variant]="variant()">
+  <div class="grid" [class.is-panel]="isPanel()">
+    @if (featured(); as hero) {
+      <article class="card feature" appTilt appReveal>
+        <span class="feature__glow" aria-hidden="true"></span>
+        <span class="feature__icon" aria-hidden="true"><svg lucideTrophy size="30"></svg></span>
+        <p class="feature__rank" aria-hidden="true">1<sup>st</sup></p>
+        <div class="feature__text">
+          <p class="eyebrow">Hackathon · {{ known(hero.date) }}</p>
+          <h3 class="feature__title">{{ known(hero.title) }}</h3>
+          <p class="feature__issuer">{{ known(hero.issuer) }}</p>
+          <p class="feature__desc">{{ hero.description }}</p>
+          @if (known(hero.link); as link) {
+            <a class="btn btn--ghost btn--sm" [href]="link" target="_blank" rel="noopener">
+              See the project <svg lucideArrowUpRight size="14" aria-hidden="true"></svg>
+            </a>
+          }
+        </div>
+      </article>
+    }
+
+    @for (item of others(); track item.id; let i = $index) {
+      <article class="card item" [class.is-pending]="!known(item.title)" appTilt [appReveal]="80 + i * 80">
+        <span [class]="'item__icon item__icon--' + item.kind" aria-hidden="true">
+          @switch (item.kind) {
+            @case ('publication') {
+              <svg lucideScrollText size="20"></svg>
+            }
+            @case ('award') {
+              @if (i === 0) {
+                <svg lucideAward size="20"></svg>
+              } @else {
+                <svg lucideStar size="20"></svg>
+              }
+            }
+            @default {
+              <svg lucideTrophy size="20"></svg>
+            }
+          }
+        </span>
+        <div class="item__text">
+          <p class="eyebrow">
+            {{ item.kind === 'publication' ? 'Publication' : 'Award' }}
+            @if (known(item.date); as date) {
+              · {{ date }}
+            }
+          </p>
+          <h3 class="t-h3">{{ known(item.title) ?? 'IEEE research paper' }}</h3>
+          <p class="item__issuer">{{ known(item.issuer) ?? 'IEEE' }}</p>
+          <p class="item__desc">{{ item.description }}</p>
+          @if (known(item.link); as link) {
+            <a class="item__link" [href]="link" target="_blank" rel="noopener">
+              Read it <svg lucideArrowUpRight size="14" aria-hidden="true"></svg>
+            </a>
+          } @else if (item.kind === 'publication') {
+            <p class="item__soon">Paper details coming soon</p>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</app-section-frame>

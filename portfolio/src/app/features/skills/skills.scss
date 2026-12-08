@@ -1,0 +1,182 @@
+@use 'mixins' as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.filters__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.25rem;
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-400);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+
+  &:hover {
+    color: var(--text-100);
+  }
+
+  &.is-active {
+    background: var(--electric-500);
+    color: #fff;
+  }
+}
+
+.filters__count {
+  min-width: 1.5rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--text-400);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+// ── Bento grid ──────────────────────────────────────────────
+.bento {
+  display: grid;
+  gap: var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &.is-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--space-6);
+
+  @include up(lg) {
+    &.is-wide {
+      grid-column: span 2;
+    }
+  }
+
+  .is-panel & {
+    grid-column: auto;
+    padding: var(--space-5);
+  }
+
+  // Accent line that lights up on hover
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--space-6) auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan-400), transparent);
+    opacity: calc(0.25 + var(--hover, 0) * 0.75);
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+}
+
+.skill-card__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.skill-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: linear-gradient(140deg, rgba(61, 123, 255, 0.22), rgba(63, 216, 242, 0.06));
+  border: 1px solid rgba(63, 216, 242, 0.18);
+  color: var(--cyan-400);
+}
+
+.skill-card__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-400);
+}
+
+.skill-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2rem;
+  padding-inline: 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.875rem;
+  color: var(--text-100);
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+
+  &:hover {
+    border-color: rgba(63, 216, 242, 0.45);
+    background: rgba(63, 216, 242, 0.07);
+    transform: translateY(-1px);
+  }
+
+  &.is-dimmed {
+    opacity: 0.28;
+  }
+}
+
+.skill__dots {
+  display: inline-flex;
+  gap: 3px;
+}

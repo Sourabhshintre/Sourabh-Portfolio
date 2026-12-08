@@ -1,0 +1,59 @@
+<dialog
+  #dialog
+  class="panel"
+  [attr.aria-labelledby]="panel() ? 'panel-' + panel() + '-title' : null"
+  (close)="onNativeClose()"
+>
+  <div class="panel__inner">
+    <header class="panel__top">
+      <span class="eyebrow">{{ meta()?.index }} / {{ total }} · {{ meta()?.navLabel }}</span>
+      <button class="icon-btn" type="button" aria-label="Close panel" (click)="close()">
+        <svg lucideX></svg>
+      </button>
+    </header>
+
+    <div #body class="panel__body">
+      <!-- Section components load lazily (prefetched when idle) so they never weigh on first paint. -->
+      @defer (when scene.isPanelOpen(); prefetch on idle) {
+        @switch (panel()) {
+          @case ('about') {
+            <app-about variant="panel" />
+          }
+          @case ('skills') {
+            <app-skills variant="panel" />
+          }
+          @case ('experience') {
+            <app-experience variant="panel" />
+          }
+          @case ('projects') {
+            <app-projects variant="panel" />
+          }
+          @case ('achievements') {
+            <app-achievements variant="panel" />
+          }
+          @case ('education') {
+            <app-education variant="panel" />
+          }
+          @case ('contact') {
+            <app-contact variant="panel" />
+          }
+        }
+      } @loading (minimum 200ms) {
+        <p class="panel__loading eyebrow">Loading…</p>
+      }
+    </div>
+
+    <footer class="panel__foot">
+      <button class="icon-btn" type="button" aria-label="Previous section" (click)="step(-1)">
+        <svg lucideArrowLeft></svg>
+      </button>
+      <button class="btn btn--ghost btn--sm panel__full" type="button" (click)="openFullSection()">
+        Open full section
+        <svg lucideArrowDown size="14"></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Next section" (click)="step(1)">
+        <svg lucideArrowRight></svg>
+      </button>
+    </footer>
+  </div>
+</dialog>

@@ -1,0 +1,64 @@
+<app-section-frame sectionId="about" [variant]="variant()">
+  <div class="about" [class.is-panel]="isPanel()">
+    <div class="about__main">
+      <article class="glass-card about__bio" appReveal>
+        @for (paragraph of profile().summary; track $index; let first = $first) {
+          <p [class.t-lead]="first" [class.about__text]="!first">{{ paragraph }}</p>
+        }
+
+        <div class="about__group">
+          <p class="eyebrow">Core expertise</p>
+          <ul class="about__chips">
+            @for (area of profile().expertise; track area) {
+              <li class="chip">{{ area }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="about__focus">
+          <span class="about__focus-icon" aria-hidden="true"><svg lucideTarget size="18"></svg></span>
+          <div>
+            <p class="eyebrow">What I'm focused on</p>
+            <p class="about__text">{{ profile().focus }}</p>
+          </div>
+        </div>
+      </article>
+
+      <ul class="about__stats" aria-label="Highlights">
+        @for (stat of profile().highlights; track stat.label; let i = $index) {
+          <li class="about__stat" [appReveal]="i * 80">
+            <span class="about__stat-value">{{ stat.value }}</span>
+            <span class="about__stat-label">{{ stat.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <aside class="about__aside" [appReveal]="120">
+      <app-developer-pass [compact]="isPanel()" />
+    </aside>
+  </div>
+
+  <ol class="pillars" [class.is-panel]="isPanel()" aria-label="How I work">
+    @for (pillar of profile().pillars; track pillar.title; let i = $index) {
+      <li class="card pillar" appTilt [appReveal]="i * 90">
+        <span class="pillar__icon" aria-hidden="true">
+          @switch (pillarIcons[i]) {
+            @case ('shield') {
+              <svg lucideShieldCheck size="20"></svg>
+            }
+            @case ('cloud') {
+              <svg lucideCloud size="20"></svg>
+            }
+            @default {
+              <svg lucideSparkles size="20"></svg>
+            }
+          }
+        </span>
+        <span class="pillar__index">0{{ i + 1 }}</span>
+        <h3 class="t-h3">{{ pillar.title }}</h3>
+        <p class="pillar__body">{{ pillar.body }}</p>
+      </li>
+    }
+  </ol>
+</app-section-frame>

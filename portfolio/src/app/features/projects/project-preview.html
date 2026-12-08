@@ -1,0 +1,80 @@
+<div class="window">
+  <div class="window__bar"><span></span><span></span><span></span></div>
+
+  @switch (kind()) {
+    @case ('notes') {
+      <div class="notes">
+        <ul class="notes__list">
+          @for (w of [70, 52, 64, 44]; track $index; let first = $first) {
+            <li [class.is-active]="first">
+              <span class="bar" [style.width.%]="w"></span>
+              <span class="bar bar--dim" [style.width.%]="w - 22"></span>
+            </li>
+          }
+        </ul>
+        <div class="notes__chat">
+          <div class="bubble bubble--me">
+            <span class="bar bar--light" style="width: 84%"></span>
+          </div>
+          <div class="bubble bubble--ai">
+            <span class="bubble__badge"><svg lucideSparkles size="12"></svg> AI</span>
+            <span class="bar" style="width: 92%"></span>
+            <span class="bar" style="width: 76%"></span>
+            <span class="bar bar--dim" style="width: 58%"></span>
+          </div>
+          <div class="notes__tools">
+            <span>Search</span><span>Translate</span><span>Speak</span>
+          </div>
+        </div>
+      </div>
+    }
+    @case ('editor') {
+      <div class="editor">
+        <div class="editor__code">
+          @for (w of lines; track $index; let i = $index) {
+            <div class="editor__line" [style.--indent]="i === 0 || i === 6 ? 0 : i % 3 === 0 ? 2 : 1">
+              <span class="editor__no">{{ i + 1 }}</span>
+              <span class="bar" [class.bar--accent]="i % 3 === 1" [style.width.%]="w"></span>
+              @if (i === 2) {
+                <span class="cursor cursor--a"><span>you</span></span>
+              }
+              @if (i === 4) {
+                <span class="cursor cursor--b"><span>teammate</span></span>
+              }
+            </div>
+          }
+        </div>
+        <ol class="pipeline">
+          <li class="is-done">Build</li>
+          <li class="is-done">Test</li>
+          <li class="is-running">Deploy</li>
+        </ol>
+      </div>
+    }
+    @default {
+      <div class="db">
+        <div class="db__node db__node--user">user</div>
+        <svg class="db__links" viewBox="0 0 300 120" preserveAspectRatio="none">
+          <path d="M150 0 C150 40 60 40 60 80" />
+          <path d="M150 0 C150 40 240 40 240 80" />
+        </svg>
+        <div class="db__row">
+          @for (c of ['collection', 'collection']; track $index) {
+            <div class="db__collection">
+              <span class="db__label">{{ c }}</span>
+              @for (d of [0, 1, 2]; track d) {
+                <div class="db__doc">
+                  <span class="db__key"></span>
+                  <span class="db__value"></span>
+                  @if (d === 1) {
+                    <svg lucideLock size="11"></svg>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

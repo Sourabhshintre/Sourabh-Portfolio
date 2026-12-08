@@ -1,0 +1,173 @@
+@use 'mixins' as *;
+
+.about {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--space-9);
+  }
+
+  &.is-panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.about__main {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.about__bio {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+
+  .t-lead {
+    color: var(--text-100);
+  }
+}
+
+.about__text {
+  color: var(--text-300);
+}
+
+.about__group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.about__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about__focus {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(61, 123, 255, 0.07);
+  border: 1px solid rgba(61, 123, 255, 0.22);
+
+  .eyebrow {
+    margin-bottom: var(--space-1);
+  }
+}
+
+.about__focus-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(61, 123, 255, 0.16);
+  color: var(--electric-400);
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .is-panel & {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about__stat {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--charcoal-700);
+}
+
+.about__stat-value {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  background: linear-gradient(120deg, var(--text-100), var(--cyan-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about__stat-label {
+  font-size: var(--fs-small);
+  color: var(--text-400);
+  line-height: 1.35;
+}
+
+.about__aside {
+  display: grid;
+  justify-items: center;
+
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-6));
+  }
+}
+
+// ── Engineering pillars ─────────────────────────────────────
+.pillars {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &.is-panel {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-6);
+  }
+}
+
+.pillar {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-6);
+
+  h3 {
+    margin-top: var(--space-2);
+  }
+}
+
+.pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: linear-gradient(140deg, rgba(61, 123, 255, 0.25), rgba(63, 216, 242, 0.08));
+  border: 1px solid rgba(63, 216, 242, 0.2);
+  color: var(--cyan-400);
+}
+
+.pillar__index {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-400);
+}
+
+.pillar__body {
+  color: var(--text-300);
+  font-size: 0.9375rem;
+}

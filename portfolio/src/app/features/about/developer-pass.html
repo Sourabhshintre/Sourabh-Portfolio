@@ -1,0 +1,52 @@
+<figure
+  #stage
+  class="pass"
+  tabindex="0"
+  [attr.aria-label]="'Developer pass: ' + profile().name + ', ' + profile().currentRole.title + ', ' + profile().location + '. Use the left and right arrow keys to swing it.'"
+  [class.is-dragging]="dragging()"
+  (keydown)="nudge($event)"
+>
+  <span class="pass__pin" aria-hidden="true"></span>
+
+  <div #swing class="pass__swing" aria-hidden="true">
+    <span class="pass__strap"></span>
+    <span class="pass__clip"></span>
+
+    <div class="pass__card" [class.is-grabbable]="interactive()">
+      <span class="pass__slot"></span>
+      <span class="pass__sheen"></span>
+
+      <header class="pass__top">
+        <span class="pass__logo">{{ profile().initials }}<span class="accent-stop">.</span></span>
+        <span class="pass__label">Dev pass</span>
+      </header>
+
+      <div class="pass__photo">
+        <img [ngSrc]="portrait.src" alt="" fill sizes="(max-width: 767px) 60vw, 16vw" />
+      </div>
+
+      <p class="pass__name">{{ profile().name }}</p>
+      <p class="pass__role">{{ profile().currentRole.title }}</p>
+
+      <dl class="pass__meta">
+        <div>
+          <dt>Based in</dt>
+          <dd>{{ profile().location }}</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{{ stack }}</dd>
+        </div>
+      </dl>
+
+      <div class="pass__foot">
+        <span class="pass__chip"></span>
+        <span class="pass__bars"></span>
+      </div>
+    </div>
+  </div>
+
+  @if (interactive()) {
+    <figcaption class="pass__hint">Drag or swipe the pass</figcaption>
+  }
+</figure>

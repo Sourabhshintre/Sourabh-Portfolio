@@ -1,0 +1,56 @@
+<app-section-frame sectionId="projects" [variant]="variant()">
+  <ol class="projects" [class.is-panel]="isPanel()">
+    @for (project of projects(); track project.id; let i = $index; let odd = $odd) {
+      <li class="project" [class.is-flipped]="odd" appReveal>
+        <div class="project__visual tilt-host" [appTilt]="7">
+          <span class="project__number" aria-hidden="true">0{{ i + 1 }}</span>
+          <app-project-preview [kind]="project.preview" />
+        </div>
+
+        <article class="project__body" [attr.aria-labelledby]="(isPanel() ? 'panel-' : '') + 'project-' + project.id">
+          <p class="eyebrow">{{ project.category }}</p>
+          <h3 class="project__title" [id]="(isPanel() ? 'panel-' : '') + 'project-' + project.id">{{ project.title }}</h3>
+          <p class="project__tagline">{{ project.tagline }}</p>
+          <p class="project__desc">{{ project.description }}</p>
+
+          <div class="project__group">
+            <p class="eyebrow eyebrow--muted">What it does</p>
+            <ul class="project__features">
+              @for (feature of project.features; track feature) {
+                <li><svg lucideCheck size="14" aria-hidden="true"></svg>{{ feature }}</li>
+              }
+            </ul>
+          </div>
+
+          @if (project.impact) {
+            <p class="project__impact"><svg lucideZap size="16" aria-hidden="true"></svg>{{ project.impact }}</p>
+          }
+
+          <ul class="project__tech" aria-label="Technologies">
+            @for (tech of project.technologies; track tech) {
+              <li class="chip">{{ tech }}</li>
+            }
+          </ul>
+
+          <div class="project__links">
+            @if (known(project.github); as github) {
+              <a class="btn btn--ghost btn--sm" [href]="github" target="_blank" rel="noopener" data-cursor="Code">
+                <app-brand-icon name="github" />
+                View code
+                <svg lucideArrowUpRight size="14" aria-hidden="true"></svg>
+              </a>
+            } @else if (isPlaceholder(project.github)) {
+              <span class="project__soon">Code link coming soon</span>
+            }
+            @if (known(project.demo); as demo) {
+              <a class="btn btn--primary btn--sm" [href]="demo" target="_blank" rel="noopener">
+                Live demo
+                <svg lucideArrowUpRight size="14" aria-hidden="true"></svg>
+              </a>
+            }
+          </div>
+        </article>
+      </li>
+    }
+  </ol>
+</app-section-frame>
